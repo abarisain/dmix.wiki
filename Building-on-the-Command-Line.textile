@@ -1,0 +1,93 @@
+These notes are intended to help with compiling *dmix* from the command line.
+
+This tutorial was written for Linux, and should work for any flavour of Debian/Ubuntu/.. The assumption here, of course, is that you're already comfortable on the command line.
+
+
+0. *Stuff you need*.
+
+bq. @aptitude install openjdk-6-jdk ant git@
+
+You will also need the Android SDK. As you'll see in step 3, this is currently API version 8.
+
+Ensure the SDK *tools* directory is in your *$PATH*.
+
+
+1. *Get the code from github*.
+
+bq. @git clone https://github.com/dreamteam69/dmix.git@
+
+Our base directory will look like the following:
+
+bq. icons
+JMPDComm	(open source library for communicating with MPD)
+lastfm-java	(library for connection to Last.fm)
+LICENSE
+MPDroid		(the MPDroid Android project)
+README
+
+
+2. *Check the Android API version*. We need to know what Android API version the project is targeting.
+
+bq. @cd MPDroid@
+
+View *AndroidManifest.xml* looking for the following (right at the bottom, at time of writing):
+
+bq. @uses-sdk android:minSdkVersion@
+
+As of version *0.6.91*, the minSdkVersion is *7* - but it ought to be *8* (since the project won't compile against 7!). The following instructions assume a target of *API 8*.
+
+
+3. *Initialize the project*. Files created here are machine specific don't go back into source control (use a .gitignore if you like).
+
+bq. @android update project --path . --target "android-8"@
+
+At this point, you may get this error:
+
+bq. "Error: Target id 'android-8' is not valid. Use 'android list targets' to get the target ids."
+
+Which means you are missing *SDK Platform Android API 8*, which is available for download in the Android SDK tools.
+
+
+4. *Build MPDroid*.
+
+bq. @ant debug@
+
+You'll see a whole bunch of errors, where classes from our supporting libraries (JMPDComm and lastfm-java) cannot be found.
+
+What we need to do is build and package these two libraries and move them in the *libs* directory.
+
+
+5. *Build JMPDComm*. The library comes with an Ant build script - *build.xml* - which is all we need. We then move the resulting jar file into the MPDroid project.
+
+bq. @cd ../JMPDComm@
+@ant@
+@cp JMPDComm.jar ../MPDroid/libs/@
+
+If you build MPDroid now, you'll see the circa 100 errors from step 4 reduced to around 4 errors.
+
+
+6. *Build lastfm-java*. The minor problem with this library, is that currently there is no *build.xml* - so I wrote an elementary one which does the job.
+
+bq. @cd ../lastfm-java@
+@wget https://raw.github.com/mafrosis/dmix/master/lastfm-java/build.xml@
+@ant@
+@cp lastfm-java.jar ../MPDroid/libs/@
+
+
+7. *Build MPDroid*.
+
+bq. @cd ../MPDroid@
+@ant debug@
+
+The output from this should be *BUILD SUCCESSFUL*. You will now have a debug-signed APK ready for install at:
+
+bq. bin/MainMenuActivity-debug-unaligned.apk
+
+
+8. *Install your debug APK*. Make sure your phone is connected!
+
+bq. @adb install bin/MainMenuActivity-debug-unaligned.apk@
+
+Additionally, you can uninstall (in order to reinstall) using this command:
+
+bq. @adb uninstall com.namelessdev.mpdroid@
