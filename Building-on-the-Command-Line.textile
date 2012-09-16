@@ -14,30 +14,34 @@ Ensure the SDK *tools* directory is in your *$PATH*.
 
 1. *Get the code from github*.
 
-bq. @git clone https://github.com/dreamteam69/dmix.git@
+bq. @git clone https://github.com/abarisain/dmix.git@
 
-Our base directory will look like the following:
+Our base directory contain these files/folders:
 
-bq. icons
-JMPDComm	(open source library for communicating with MPD)
-lastfm-java	(library for connection to Last.fm)
+bq. ActionBar.java
+Album.java
+JMPDComm	   (open source library for communicating with MPD)
 LICENSE
-MPDroid		(the MPDroid Android project)
+MPDroid		   (the MPDroid Android project)
+icons
+ActionBarSherlock  (not sure what this is yet! http://actionbarsherlock.com/)
+Artist.java
+JmDNS              (a Bonjour compatible multi-cast DNS discovery library)
+LastFM-java	   (library for connection to Last.fm)
 README
-
 
 2. *Check the Android API version*. We need to know what Android API version the project is targeting.
 
 bq. @cd MPDroid@
 
-View *AndroidManifest.xml* looking for the following (right at the bottom, at time of writing):
+View *AndroidManifest.xml* looking for the following (line 12 at time of writing):
 
 bq. @uses-sdk android:minSdkVersion@
 
-As of version *0.6.91*, the minSdkVersion is *7* - but it ought to be *8* (since the project won't compile against 7!). The following instructions assume a target of *API 8*.
+At time of writing, the versionCode is 21 (this increments with each new release) and the minSdkVersion value is 8.
 
 
-3. *Initialize the project*. Files created here are machine specific don't go back into source control (use a .gitignore if you like).
+3. *Initialize the project*. Files created here are machine specific and don't go back into source control (use a .gitignore if you like).
 
 bq. @android update project --path . --target "android-8"@
 
@@ -45,7 +49,22 @@ At this point, you may get this error:
 
 bq. "Error: Target id 'android-8' is not valid. Use 'android list targets' to get the target ids."
 
-Which means you are missing *SDK Platform Android API 8*, which is available for download in the Android SDK tools.
+This means you are missing *SDK Platform Android API 8*, which is available for download in the Android SDK tools.
+
+You may also get the following warning - which is safe to ignore:
+
+bq. No project name specified, using Activity name 'MainMenuActivity'.
+
+
+3.5 *Initialize ActionBarSherlock project*.
+
+Cd into the ActionBarSherlock directory and run the following:
+
+bq. @android update project -p .@
+
+You may get the following warning - which is safe to ignore:
+
+bq. No project name specified, using Activity name 'MainMenuActivity'.
 
 
 4. *Build MPDroid*.
