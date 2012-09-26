@@ -43,13 +43,15 @@ At time of writing, the versionCode is 21 (this increments with each new release
 
 3. *Initialize the project*. Files created here are machine specific and don't go back into source control (use a .gitignore if you like).
 
-bq. @android update project --path . --target "android-8"@
+You need to build with version 15 of the tools, so setup the project for that:
+
+bq. @android update project --path . --target "android-15"@
 
 At this point, you may get this error:
 
-bq. "Error: Target id 'android-8' is not valid. Use 'android list targets' to get the target ids."
+bq. "Error: Target id 'android-15' is not valid. Use 'android list targets' to get the target ids."
 
-This means you are missing *SDK Platform Android API 8*, which is available for download in the Android SDK tools.
+This means you are missing *SDK Platform Android API 15*, which is available for download in the Android SDK tools.
 
 You may also get the following warning - which is safe to ignore:
 
