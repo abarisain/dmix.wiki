@@ -41,11 +41,22 @@ bq. @uses-sdk android:minSdkVersion@
 At time of writing, the versionCode is 21 (this increments with each new release) and the minSdkVersion value is 8.
 
 
+2.5 *Initialize ActionBarSherlock project*.
+
+This project is setup as an Android libray, so all you need to do it initialize the project so it can be referenced elsewhere. Cd into the ActionBarSherlock directory and run the following:
+
+bq. @android update project -p .@
+
+You may get the following warning - which is safe to ignore:
+
+bq. No project name specified, using Activity name 'MainMenuActivity'.
+
+
 3. *Initialize the project*. Files created here are machine specific and don't go back into source control (use a .gitignore if you like).
 
 You need to build with version 15 of the tools, so setup the project for that:
 
-bq. @android update project --path . --target "android-15"@
+bq. @android update project --path . --target "android-15"@ --library ../ActionBarSherlock
 
 At this point, you may get this error:
 
@@ -58,41 +69,34 @@ You may also get the following warning - which is safe to ignore:
 bq. No project name specified, using Activity name 'MainMenuActivity'.
 
 
-3.5 *Initialize ActionBarSherlock project*.
+4 *Initialize JMPDComm project*.
 
-Cd into the ActionBarSherlock directory and run the following:
+This project is NOT an Android library - so this is a hack for now. Cd into the JMPDComm directory and run the following:
 
-bq. @android update project -p .@
+bq. @ant jar@
+@cp JMPDComm.jar ../MPDroid/libs@
 
-You may get the following warning - which is safe to ignore:
-
-bq. No project name specified, using Activity name 'MainMenuActivity'.
-
-
-4. *Build MPDroid*.
-
-bq. @ant debug@
-
-You'll see a whole bunch of errors, where classes from our supporting libraries (JMPDComm and lastfm-java) cannot be found.
-
-What we need to do is build and package these two libraries and move them in the *libs* directory.
+If you modify the JMPDComm source, you will need to repeat this process later :(
 
 
-5. *Build JMPDComm*. The library comes with an Ant build script - *build.xml* - which is all we need. We then move the resulting jar file into the MPDroid project.
+5. *Initialize JmDNS project*.
 
-bq. @cd ../JMPDComm@
-@ant@
-@cp JMPDComm.jar ../MPDroid/libs/@
+This project is NOT an Android library - so this is a hack for now. The minor problem with this library, is that currently there is no *build.xml* - so I wrote an elementary one which does the job. Cd into the JmDNS directory and run the following:
 
-If you build MPDroid now, you'll see the circa 100 errors from step 4 reduced to around 4 errors.
+bq. @wget https://raw.github.com/mafrosis/dmix/develop/JmDNS/build.xml@
+@ant jar@
+@cp JmDNS-3.4.0.jar ../MPDroid/libs/@
+
+If you modify the JmDNS source, you will need to repeat this process later :(
 
 
-6. *Build lastfm-java*. The minor problem with this library, is that currently there is no *build.xml* - so I wrote an elementary one which does the job.
+6. *Build LastFM-java*. This project is NOT an Android library - so this is a hack for now.
 
-bq. @cd ../lastfm-java@
-@wget https://raw.github.com/mafrosis/dmix/master/lastfm-java/build.xml@
-@ant@
-@cp lastfm-java.jar ../MPDroid/libs/@
+bq. @cd ../LastFM-java@
+@ant jar@
+@cp last.fm-bindings-0.1.1.jar ../MPDroid/libs/@
+
+If you modify the LastFM-java source, you will need to repeat this process later :(
 
 
 7. *Build MPDroid*.
