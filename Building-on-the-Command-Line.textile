@@ -56,7 +56,7 @@ bq. No project name specified, using Activity name 'MainMenuActivity'.
 
 You need to build with version 15 of the tools, so setup the project for that:
 
-bq. @android update project --path . --target "android-15"@ --library ../ActionBarSherlock
+bq. @android update project --path . --target "android-15"@
 
 At this point, you may get this error:
 
@@ -69,14 +69,7 @@ You may also get the following warning - which is safe to ignore:
 bq. No project name specified, using Activity name 'MainMenuActivity'.
 
 
-4. *Setup the build dependencies with Ant*
-
-Create the following file, in the MPDroid directory:
-
-bq. @source.dir=src:../JmDNS/src:../JMPDComm/src:../LastFM-java/src@
-
-
-5. *Build MPDroid*.
+4. *Build MPDroid*.
 
 bq. @cd ../MPDroid@
 @ant debug@
@@ -86,7 +79,7 @@ The output from this should be *BUILD SUCCESSFUL*. You will now have a debug-sig
 bq. bin/MainMenuActivity-debug-unaligned.apk
 
 
-6. *Install your debug APK*. Make sure your phone is connected!
+5. *Install your debug APK*. Make sure your phone is connected!
 
 bq. @adb install bin/MainMenuActivity-debug-unaligned.apk@
 
