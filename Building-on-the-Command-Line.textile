@@ -69,37 +69,14 @@ You may also get the following warning - which is safe to ignore:
 bq. No project name specified, using Activity name 'MainMenuActivity'.
 
 
-4 *Initialize JMPDComm project*.
+4. *Setup the build dependencies with Ant*
 
-This project is NOT an Android library - so this is a hack for now. Cd into the JMPDComm directory and run the following:
+Create the following file, in the MPDroid directory:
 
-bq. @ant jar@
-@cp JMPDComm.jar ../MPDroid/libs@
-
-If you modify the JMPDComm source, you will need to repeat this process later :(
+bq. @source.dir=src:../JmDNS/src:../JMPDComm/src:../LastFM-java/src@
 
 
-5. *Initialize JmDNS project*.
-
-This project is NOT an Android library - so this is a hack for now. The minor problem with this library, is that currently there is no *build.xml* - so I wrote an elementary one which does the job. Cd into the JmDNS directory and run the following:
-
-bq. @wget https://raw.github.com/mafrosis/dmix/develop/JmDNS/build.xml@
-@ant jar@
-@cp JmDNS-3.4.0.jar ../MPDroid/libs/@
-
-If you modify the JmDNS source, you will need to repeat this process later :(
-
-
-6. *Build LastFM-java*. This project is NOT an Android library - so this is a hack for now.
-
-bq. @cd ../LastFM-java@
-@ant jar@
-@cp last.fm-bindings-0.1.1.jar ../MPDroid/libs/@
-
-If you modify the LastFM-java source, you will need to repeat this process later :(
-
-
-7. *Build MPDroid*.
+5. *Build MPDroid*.
 
 bq. @cd ../MPDroid@
 @ant debug@
@@ -109,7 +86,7 @@ The output from this should be *BUILD SUCCESSFUL*. You will now have a debug-sig
 bq. bin/MainMenuActivity-debug-unaligned.apk
 
 
-8. *Install your debug APK*. Make sure your phone is connected!
+6. *Install your debug APK*. Make sure your phone is connected!
 
 bq. @adb install bin/MainMenuActivity-debug-unaligned.apk@
 
