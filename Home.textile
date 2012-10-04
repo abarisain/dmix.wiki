@@ -4,4 +4,6 @@ I have received a lot of emails about this app. First of all, if you don't know 
 
 "Building on the command line":http://wiki.github.com/abarisain/dmix/Building-on-the-Command-Line
 
+"Album Art on your LAN":http://wiki.github.com/abarisain/dmix/Album-Art-on-your-LAN
+
 MPDroid is jmad's idea, so since it's his idea, you should report bugs to him since he participated !
