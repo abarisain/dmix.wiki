@@ -8,17 +8,15 @@ For nginx, we also add a rule to only serve to IP addresses on your local networ
 
 The following web server configs are written with an example MPD music_directory setting of "/home/mafrosis/MP3/", and a rewrite with the MPD server running at 192.168.1.102 on your LAN.
 
-# MPDroid settings
+### MPDroid settings
 
 You don't need to specify IP addresses or domain names here - this is worked out from the MPD config.
 
-**Path to music**
-This setting is the part of the URL after the domain, where you're serving images from your music collection. It's there so you don't have to serve your cover images at root on your webserver.
+**Path to music** is the part of the URL after the domain, where you're serving images from your music collection. It's there so you don't have to serve your cover images at root on your webserver.
 
 The nginx config below demonstrates rewriting the path to /cover-art. In this case, the 'path to music' setting would be "cover-art".
 
-**Cover filename**
-This is the standardised name for album art throughout your collection. Using local artwork will happen if you have a convention for naming in your MP3 collection!
+**Cover filename** is the standardised name for album art throughout your collection. Using local artwork will happen if you have a convention for naming in your MP3 collection!
 
 
 ## Webserver Setup
