@@ -10,9 +10,9 @@ The below web server configs are written with an example MPD music_directory set
 
 Set these fields in your MPDroid settings:
 
-enableLocalCover on
-musicPath ""
-coverFileName "folder.jpg"
+    enableLocalCover on
+    musicPath ""
+    coverFileName "folder.jpg"
 
 
 ## Webserver Setup
