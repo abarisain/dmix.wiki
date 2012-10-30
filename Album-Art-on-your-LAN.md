@@ -39,7 +39,7 @@ For a new nginx install, copy the below into a new file at ``/etc/nginx/sites-av
 
         location /cover-art/ {
             root /home/mafrosis/MP3/;
-            rewrite /cover-art/(.*) / break;
+            rewrite /cover-art/(.*) /$1 break;
             try_files $uri $uri;
             allow   192.168.1.0/24;
             deny    all;
