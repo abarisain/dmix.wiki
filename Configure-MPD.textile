@@ -1,4 +1,4 @@
-In order to be able streaming you need MPD >=0.15. Most current distribution comes with such a version (e.g. Ubuntu 10.04).
+In order to be able streaming you need MPD >=0.15 and a http server. Most current distribution comes with such a version (e.g. Ubuntu 10.04).
 
 You need to enable streaming over HTTP by adding such a section in your mpd.conf (/etc/mpd/mpd.conf)
 
