@@ -6,4 +6,6 @@ I have received a lot of emails about this app. First of all, if you don't know 
 
 "Album Art on your LAN":http://wiki.github.com/abarisain/dmix/Album-Art-on-your-LAN
 
+"Beta access":http://wiki.github.com/abarisain/dmix/Beta-Access
+
 MPDroid is jmad's idea, so since it's his idea, you should report bugs to him since he participated !
