@@ -26,7 +26,7 @@ Ensure the SDK ``tools`` and ``platform-tools`` directories are in your ``$PATH`
 
 If you are on a 64 bit system, you need to install the required 32 bit libs. Since the packages varies from a distro to another, here is what should be done on Ubuntu 13.10 : http://mem0ryleak.tumblr.com/post/64617476512/fix-android-adb-on-ubuntu-13-10-64bit  
 
-Please find instructions for making the android sdk work on your computer.
+Please find instructions for making the Android sdk work on your configuration, as I (sadly) can't provide them all.
 
 1. **Get the code from github**
 
