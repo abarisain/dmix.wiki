@@ -1,6 +1,6 @@
 These notes are intended to help with compiling ``MPDroid`` from the command line.
 
-Last updated 10/04/13, with versionCode at 30.
+Last updated 15/01/2014, with versionCode at 41.
 
 This tutorial was written for Linux, and should work for any flavour of Debian/Ubuntu/.. The assumption here, of course, is that you're already comfortable on the command line.
 
@@ -9,11 +9,20 @@ This tutorial was written for Linux, and should work for any flavour of Debian/U
 
 .. code-block:: bash
 
-    aptitude install openjdk-6-jdk ant git
+    aptitude install openjdk-7-jdk gradle git
 
-You will also need the Android SDK. As you'll see in step 3, this is currently API version 17.
+**Note : As of January 2014, Gradle >=1.10 is not yet supported by Google. Please install Gradle 1.9**
 
-Ensure the SDK ``tools`` directory is in your ``$PATH``.
+You will also need the Android SDK. As you'll see in step 3, this is currently API version 19. If this document is not updated, you'll probably need the latest SDK since MPDroid should always be compiled with it.  
+
+In the SDK manager, you should install :
+ - Android Tools
+ - Android Build-Tools
+ - Android Platform-Tools
+ - SDK Platform (of the required version)
+ - Android Support Repository
+
+Ensure the SDK ``tools`` and ``platform-tools`` directories are in your ``$PATH`` and that ``$GRADLE_HOME`` and ``$ANDROID_HOME`` are set.
 
 
 1. **Get the code from github**
@@ -26,50 +35,20 @@ Our base directory contain these files/folders:
 
 .. code-block:: bash
 
-    ActionBarSherlock  (http://actionbarsherlock.com/)
     JMPDComm           (open source library for communicating with MPD)
     JmDNS              (a Bonjour compatible multi-cast DNS discovery library)
     LICENSE
-    LastFM-java	       (library for connection to Last.fm)
     MPDroid            (the MPDroid Android project)
     README.md
     Screenshots
     Website
     icons
 
-2. **Check the Android API version**. We need to know what Android API version the project is targeting.
-
-.. code-block:: bash
-
-    > cat MPDroid/AndroidManifest.xml | grep "targetSdkVersion"
-    <uses-sdk android:minSdkVersion="8" android:targetSdkVersion="17" />
-
-The project is configured to target SDK 17.
-
-
-3. **Initialize the project**. Files created here are machine specific and don't go back into source control (use a .gitignore if you like).
-
-You need to build with version 17 of the tools, so setup the project for that:
-
-.. code-block:: bash
-
-    > cd MPDroid
-    > android update project --path . --target "android-17"
-
-At this point, you may get this error:
-
-.. code-block:: bash
-
-    "Error: Target id 'android-17' is not valid. Use 'android list targets' to get the target ids."
-
-This means you are missing **SDK Platform Android API 15**, which is available for download in the Android SDK tools.
-
-
 4. **Build MPDroid**.
 
 .. code-block:: bash
 
-    > ant debug
+    > gradle build
 
 The output from this should be ``BUILD SUCCESSFUL``.
 
@@ -79,13 +58,13 @@ This command will rebuild and install directly:
 
 .. code-block:: bash
 
-    > ant debug install
+    > gradle installDebug
 
 Or alternatively, you can use the Android tools to install:
 
 .. code-block:: bash
 
-    > adb install bin/MainMenuActivity-debug-unaligned.apk
+    > adb install MPDroid/build/MPDroid-debug-unaligned.apk
 
 Additionally, you can uninstall (in order to reinstall) using this command:
 
