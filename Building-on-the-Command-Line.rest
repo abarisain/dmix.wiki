@@ -11,7 +11,7 @@ This tutorial was written for Linux, and should work for any flavour of Debian/U
 
     aptitude install openjdk-7-jdk gradle git
 
-**Note : As of January 2014, Gradle >=1.10 is not yet supported by Google. Please install Gradle 1.9**
+**Note : You need Gradle 1.10 to compile MPDroid. Older and newer versions might not work.**
 
 You will also need the Android SDK. As you'll see in step 3, this is currently API version 19. If this document is not updated, you'll probably need the latest SDK since MPDroid should always be compiled with it.  
 
