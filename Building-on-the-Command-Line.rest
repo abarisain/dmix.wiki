@@ -9,11 +9,9 @@ This tutorial was written for Linux, and should work for any flavour of Debian/U
 
 .. code-block:: bash
 
-    aptitude install openjdk-7-jdk gradle git
+    aptitude install openjdk-7-jdk git
 
-**Note : You need Gradle 1.10 to compile MPDroid. Older and newer versions might not work.**
-
-You will also need the Android SDK. As you'll see in step 3, this is currently API version 19. If this document is not updated, you'll probably need the latest SDK since MPDroid should always be compiled with it.  
+You will also need the Android SDK. As you'll see in step 3, this is currently API version 19+. If this document is not updated, you'll probably need the latest SDK since MPDroid should always be compiled with it.  
 
 In the SDK manager, you should install :
  - Android Tools
@@ -22,7 +20,7 @@ In the SDK manager, you should install :
  - SDK Platform (of the required version)
  - Android Support Repository
 
-Ensure the SDK ``tools`` and ``platform-tools`` directories are in your ``$PATH`` and that ``$GRADLE_HOME`` and ``$ANDROID_HOME`` are set.
+Ensure the SDK ``tools`` and ``platform-tools`` directories are in your ``$PATH`` and that ``$ANDROID_HOME`` is set.
 
 If you are on a 64 bit system, you need to install the required 32 bit libs. Since the packages varies from a distro to another, here is what should be done on Ubuntu 13.10 : http://mem0ryleak.tumblr.com/post/64617476512/fix-android-adb-on-ubuntu-13-10-64bit  
 
@@ -51,7 +49,7 @@ Our base directory contain these files/folders:
 
 .. code-block:: bash
 
-    > gradle build
+    > ./gradlew build
 
 The output from this should be ``BUILD SUCCESSFUL``.
 
@@ -61,7 +59,7 @@ This command will rebuild and install directly:
 
 .. code-block:: bash
 
-    > gradle installDebug
+    > ./gradlew installDebug
 
 Or alternatively, you can use the Android tools to install:
 
