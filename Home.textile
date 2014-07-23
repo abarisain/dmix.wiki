@@ -5,12 +5,4 @@ I have received a lot of emails about this app.
 
 Thanks for your support. Some people reported bugs, others sent patches. Please continue! Since the market doesn't give me any mean to contact my users, please feel free to "report a bug":https://github.com/abarisain/dmix/issues or send me a message at "dreamteam69@gmail.com":mailto:dreamteam69@gmail.com (or on github) and I will be happy to help you as soon as possible! By the way, the screenshots on the market might not always reflect the current look of the application ;)
 
-"Configure MPD":http://wiki.github.com/abarisain/dmix/configure-mpd
-
-"Building on the command line":http://wiki.github.com/abarisain/dmix/Building-on-the-Command-Line
-
-"Album Art on your LAN":http://wiki.github.com/abarisain/dmix/Album-Art-on-your-LAN
-
-"Beta access":http://wiki.github.com/abarisain/dmix/Beta-Access  
-
 MPDroid is jmad's idea, so since it's his idea, you should report bugs to him since he participated!
