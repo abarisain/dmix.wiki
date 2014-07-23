@@ -3,7 +3,7 @@ I have received a lot of emails about this app.
 * This application can generate huge network bills if you are charged for data overages. 
 * MP3 streaming is supported on most every Android platform, test using this first, then try others if you wish. Keep in mind that LAME MP3 encoding support in MPD is rarely baked in, so you might need to recompile to test. If you are using a stock Nexus ROM FLAC, OGG & MP3 are supported.
 
-Thanks for your support. Some people reported bugs, others sent patches. Please continue! Since the market doesn't give me any mean to contact my users, please feel free to report a bug or send me a message at dreamteam69@gmail.com (or on github) and I will be happy to help you as soon as possible! By the way, the screenshots on the market might not always reflect the current look of the application ;)
+Thanks for your support. Some people reported bugs, others sent patches. Please continue! Since the market doesn't give me any mean to contact my users, please feel free to report a bug or send me a message at "dreamteam69@gmail.com":emailto:dreamteam69@gmail.com (or on github) and I will be happy to help you as soon as possible! By the way, the screenshots on the market might not always reflect the current look of the application ;)
 
 "Configure MPD":http://wiki.github.com/abarisain/dmix/configure-mpd
 
