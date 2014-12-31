@@ -61,3 +61,16 @@ This list pertains to the git reflected the day of editing this page.
 * Bad things that could occur:
 ** Streaming mode might kill itself or otherwise lose audio focus.
 ** Lock screen widget may appear, disappear or appear in other users. We have little to no control over this.
+
+== Troubleshooting Streaming ==
+First, a little background, all streaming is done through the <A HREF=http://developer.android.com/reference/android/media/MediaPlayer.html>MediaPlayer</A> Android interface.
+
+* First place to start would be to check that a prior version worked, best to check against <a href=https://github.com/abarisain/dmix/releases/download/1_06_final/MPDroid-106-FINAL.apk>MPDroid 1.06</a>, versions afterward use a completely different implementation. If that works, but a recent version does not, continue. Do not skip this step, this mitigates most problems with various ROMs with buggy MediaPlayer implementations.
+
+* Double check your host settings.
+
+* Unfortunately, with all versions of 1.07, a bug exists requiring swipe to kill to reconnect. If you have swiped to kill, and it's still not functioning, continue.
+
+* Start streaming and wait for a <a href=http://i.imgur.com/JsDCZ17.png>toast message</a> to popup. It should occur within 60 seconds. That should give you a broad idea of the scope of the problem, and maybe how you can fix it yourself.
+
+Otherwise, the device is most likely throwing an error of some sort of error to the Android logs. There are many guides Google to help, such as <a href=https://gist.github.com/hrj/5983971>this</a>.
