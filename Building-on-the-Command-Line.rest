@@ -37,7 +37,6 @@ Our base directory contain these files/folders:
 .. code-block:: bash
 
     JMPDComm           (open source library for communicating with MPD)
-    JmDNS              (a Bonjour compatible multi-cast DNS discovery library)
     LICENSE
     MPDroid            (the MPDroid Android project)
     README.md
@@ -59,7 +58,7 @@ This command will rebuild and install directly:
 
 .. code-block:: bash
 
-    > ./gradlew installDebug
+    > ./gradlew installFossDebug
 
 Or alternatively, you can use the Android tools to install:
 
