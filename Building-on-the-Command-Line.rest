@@ -1,17 +1,14 @@
 These notes are intended to help with compiling ``MPDroid`` from the command line.
 
-Last updated 15/01/2014, with versionCode at 41.
+This tutorial was written for Linux, and should work for any flavour of Debian or Ubuntu. The assumption here, of course, is that you're already comfortable on the command line.
 
-This tutorial was written for Linux, and should work for any flavour of Debian/Ubuntu/.. The assumption here, of course, is that you're already comfortable on the command line.
-
-
-0. **Stuff you need**
+**Stuff you need**
 
 .. code-block:: bash
 
-    aptitude install openjdk-7-jdk git
+    aptitude install openjdk-8-jdk git
 
-You will also need the Android SDK. As you'll see in step 3, this is currently API version 19+. If this document is not updated, you'll probably need the latest SDK since MPDroid should always be compiled with it.  
+You will need the latest SDK since MPDroid should always be compiled with it.
 
 In the SDK manager, you should install :
  - Android Tools
@@ -44,7 +41,7 @@ Our base directory contain these files/folders:
     Website
     icons
 
-4. **Build MPDroid**.
+2. **Build MPDroid**.
 
 .. code-block:: bash
 
@@ -52,7 +49,7 @@ Our base directory contain these files/folders:
 
 The output from this should be ``BUILD SUCCESSFUL``.
 
-5. **Install your debug APK**. (Make sure your phone is connected!)
+3. **Install your debug APK**. (Make sure your phone is connected!)
 
 This command will rebuild and install directly:
 
