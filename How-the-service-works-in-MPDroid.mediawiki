@@ -40,7 +40,7 @@ This list pertains to the git reflected the day of editing this page.
 *** Notification mode is on and persistent, depending on server and streaming state.
 *** Notification close checkbox will not appear.
 *** Streaming will be stopped when server state is not playing.
-*** Streaming  will be active for 5 minutes, after that the server will disable itself and the checkbox will return to unchecked. This time can vary if the device is in a sleep mode (to save battery power). Exception to this is if the headphones are removed from the device, in that case streaming will be disabled immediately.
+*** Streaming will be disabled if headphones are pulled from the plug or if the server status state is stopped.
 *** After streaming mode is disabled, notification will return to pre-streaming state.
 **** Exception to parent: Notification will hide itself immediately if the playlist queue is empty or if disconnected (see below), as non-notification user intervention will be required at that time. It will re-enable after stream start.
 ** Disable streaming mode by user intervention at checkbox:
